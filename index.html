@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+
+<style>
+body {
+    background: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.calculator {
+    width: 320px;
+    background: black;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.display {
+    color: white;
+    text-align: right;
+    padding: 20px;
+}
+
+#expression {
+    font-size: 36px;
+}
+
+#result {
+    font-size: 22px;
+    color: gray;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 65px;
+    border-radius: 18px;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.number {
+    background: #2b2b2b;
+    color: white;
+}
+
+.operator {
+    background: #2b2b2b;
+    color: orange;
+}
+
+.equal {
+    background: orange;
+    color: white;
+    grid-row: span 2;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <div class="display">
+        <div id="expression">0</div>
+        <div id="result"></div>
+    </div>
+
+    <div class="buttons">
+        <button class="operator" onclick="clearAll()">C</button>
+        <button class="operator" onclick="deleteOne()">⌫</button>
+        <button class="operator" onclick="addOperator('%')">%</button>
+        <button class="operator" onclick="addOperator('÷')">÷</button>
+
+        <button class="number" onclick="addNumber('7')">7</button>
+        <button class="number" onclick="addNumber('8')">8</button>
+        <button class="number" onclick="addNumber('9')">9</button>
+        <button class="operator" onclick="addOperator('×')">×</button>
+
+        <button class="number" onclick="addNumber('4')">4</button>
+        <button class="number" onclick="addNumber('5')">5</button>
+        <button class="number" onclick="addNumber('6')">6</button>
+        <button class="operator" onclick="addOperator('-')">−</button>
+
+        <button class="number" onclick="addNumber('1')">1</button>
+        <button class="number" onclick="addNumber('2')">2</button>
+        <button class="number" onclick="addNumber('3')">3</button>
+        <button class="operator" onclick="addOperator('+')">+</button>
+
+        <button class="operator" onclick="addNumber('00')">00</button>
+        <button class="number" onclick="addNumber('0')">0</button>
+        <button class="number" onclick="addNumber('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+</div>
+
+<script>
+let expression = document.getElementById("expression");
+let result = document.getElementById("result");
+
+function addNumber(num) {
+    if (expression.innerText === "0") {
+        expression.innerText = num;
+    } else {
+        expression.innerText += num;
+    }
+}
+
+function addOperator(op) {
+    expression.innerText += op;
+}
+
+function clearAll() {
+    expression.innerText = "0";
+    result.innerText = "";
+}
+
+function deleteOne() {
+    expression.innerText = expression.innerText.slice(0, -1);
+    if (expression.innerText === "") {
+        expression.innerText = "0";
+    }
+}
+
+function calculate() {
+    try {
+        let calcExp = expression.innerText
+            .replace(/×/g, "*")
+            .replace(/÷/g, "/");
+
+        result.innerText = "= " + eval(calcExp);
+    } catch {
+        result.innerText = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
